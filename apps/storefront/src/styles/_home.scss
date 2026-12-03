@@ -1,0 +1,278 @@
+// ---- Hero: the one bold moment ----
+.hero {
+  position: relative;
+  min-height: min(92vh, 960px);
+  display: flex;
+  align-items: flex-end;
+  color: $rz-white;
+  overflow: hidden;
+  background: $rz-ink;
+
+  > img {
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  // Two washes: bottom for the wordmark, left for the headline, so white text
+  // stays readable whatever the photograph does.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba($rz-ink, 0.55) 0%, rgba($rz-ink, 0.15) 45%, rgba($rz-ink, 0) 65%),
+      linear-gradient(180deg, rgba($rz-ink, 0) 30%, rgba($rz-ink, 0.5) 75%, rgba($rz-ink, 0.72) 100%);
+  }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-bottom: clamp(1rem, 2vw, 2rem);
+}
+
+.hero__copy {
+  max-width: 34rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  p {
+    font-family: $rz-font-display;
+    font-size: clamp(#{$rz-step-1}, 2.2vw, #{$rz-step-2});
+    line-height: 1.3;
+    color: $rz-white;
+    margin-bottom: 1.75rem;
+    text-shadow: 0 1px 24px rgba($rz-ink, 0.35);
+  }
+}
+
+// Wordmark set edge to edge on the bottom of the photograph (SVG text, see Hero.tsx).
+.hero__wordmark {
+  display: block;
+  margin: 0;
+  line-height: 0;
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  text {
+    font-family: $rz-font-display;
+    font-size: 262px;
+    fill: $rz-white;
+    letter-spacing: -0.02em;
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  .link-rule {
+    color: $rz-white;
+  }
+}
+
+// ---- Shop by category ----
+.category-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+.category-tile {
+  display: block;
+  color: $rz-ink;
+  &__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: darken($rz-ivory, 4%);
+    img {
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+  }
+  &:hover &__media img {
+    transform: scale(1.03);
+  }
+  &__name {
+    display: block;
+    font-family: $rz-font-display;
+    font-size: $rz-step-2;
+    margin-top: 0.75rem;
+    line-height: 1.1;
+  }
+  &__count {
+    font-size: $rz-step--1;
+    color: $rz-muted;
+  }
+}
+
+// ---- Featured collection: asymmetric editorial split ----
+.feature {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 7fr 5fr;
+    gap: 4.5rem;
+    &--flip {
+      grid-template-columns: 5fr 7fr;
+      .feature__media {
+        order: 2;
+      }
+    }
+  }
+  & + & {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+}
+.feature__media {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background: darken($rz-ivory, 4%);
+  img {
+    object-fit: cover;
+  }
+}
+.feature__body {
+  h3 {
+    font-size: clamp(#{$rz-step-3}, 4vw, #{$rz-step-4});
+    margin-bottom: 1rem;
+  }
+  .feature__thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 2rem 0;
+    a {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+    img {
+      object-fit: cover;
+    }
+  }
+}
+
+// ---- Promotional banner ----
+.promo {
+  background: $rz-ink;
+  color: $rz-white;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  h2 {
+    color: $rz-white;
+    margin: 0;
+  }
+  p {
+    color: rgba($rz-white, 0.75);
+    margin: 0.75rem 0 0;
+  }
+  .promo__mark {
+    color: $rz-champagne;
+  }
+}
+
+// ---- Brand story ----
+.story {
+  display: grid;
+  gap: 2.5rem;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 5fr 6fr;
+    gap: 5rem;
+    align-items: end;
+  }
+  blockquote {
+    font-family: $rz-font-display;
+    font-size: clamp(#{$rz-step-2}, 3vw, #{$rz-step-3});
+    line-height: 1.25;
+    color: $rz-ink;
+    margin: 0;
+  }
+  .story__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    img {
+      object-fit: cover;
+    }
+  }
+}
+
+.values {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid $rz-line;
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  h3 {
+    font-family: $rz-font-body;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+  p {
+    font-size: 0.95rem;
+    color: $rz-muted;
+    margin: 0;
+  }
+}
+
+// ---- Testimonials ----
+.testimonials {
+  display: grid;
+  gap: 2.5rem;
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  figure {
+    margin: 0;
+    border-top: 1px solid $rz-champagne;
+    padding-top: 1.5rem;
+  }
+  blockquote {
+    font-family: $rz-font-display;
+    font-size: $rz-step-1;
+    line-height: 1.45;
+    color: $rz-ink;
+  }
+  figcaption {
+    font-size: 0.9rem;
+    color: $rz-muted;
+  }
+}
+
+// ---- Social gallery ----
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  a {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  img {
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+  a:hover img {
+    opacity: 0.85;
+  }
+}

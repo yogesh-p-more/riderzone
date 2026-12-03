@@ -1,0 +1,445 @@
+// ---- Product detail page ----
+.pdp {
+  display: grid;
+  gap: 2rem;
+  padding-top: 0.5rem;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.gallery-main {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: darken($rz-ivory, 4%);
+  img {
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  &.is-zoomed img {
+    transform: scale(2.2);
+    transition: none;
+  }
+  &--empty {
+    width: 100%;
+  }
+}
+.gallery-main__zoom-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  .is-zoomed & {
+    cursor: zoom-out;
+  }
+}
+.gallery-main__tools {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.gallery-main__hint {
+  display: inline-flex;
+  padding: 0.55rem;
+  background: rgba($rz-white, 0.85);
+  color: $rz-ink;
+  pointer-events: none;
+}
+.gallery-tool,
+.gallery-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: rgba($rz-white, 0.9);
+  color: $rz-ink;
+  &:hover {
+    background: $rz-white;
+  }
+}
+.gallery-step {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  &--prev {
+    left: 0.75rem;
+  }
+  &--next {
+    right: 0.75rem;
+  }
+  .is-zoomed & {
+    display: none;
+  }
+}
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    border: 1px solid transparent;
+    background: darken($rz-ivory, 4%);
+    overflow: hidden;
+    opacity: 0.7;
+    &[aria-current="true"] {
+      border-color: $rz-ink;
+      opacity: 1;
+    }
+    &:hover {
+      opacity: 1;
+    }
+  }
+  img {
+    object-fit: cover;
+  }
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: $rz-ink;
+  color: $rz-white;
+  &::backdrop {
+    background: $rz-ink;
+  }
+  &[open] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+}
+.lightbox__stage {
+  position: relative;
+  margin: 3.5rem 1rem 0;
+  img {
+    object-fit: contain;
+  }
+}
+.lightbox__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  border: 0;
+  background: none;
+  color: $rz-white;
+  padding: 0.5rem;
+}
+.lightbox__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  font-variant-numeric: tabular-nums;
+  button {
+    border: 0;
+    background: none;
+    color: $rz-white;
+    padding: 0.5rem;
+  }
+}
+
+.pdp-info {
+  @include media-breakpoint-up(lg) {
+    position: sticky;
+    top: 6rem;
+  }
+}
+.pdp-info__title {
+  font-size: clamp(#{$rz-step-3}, 3.4vw, #{$rz-step-4});
+  margin-bottom: 0.35rem;
+}
+.pdp-info__subtitle {
+  color: $rz-muted;
+  margin-bottom: 1rem;
+}
+.pdp-info__price {
+  font-size: $rz-step-1;
+  margin-bottom: 0.75rem;
+}
+
+.pdp-choice {
+  margin-top: 1.75rem;
+  legend {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    span span,
+    > span:not(.d-flex) {
+      font-weight: 400;
+      color: $rz-muted;
+    }
+  }
+}
+.pdp-sizeguide-btn {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.pdp-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.pdp-swatch {
+  position: relative;
+  cursor: pointer;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  &:has(input:checked) {
+    border-color: $rz-ink;
+  }
+  &:has(input:focus-visible) {
+    outline: 2px solid $rz-champagne;
+    outline-offset: 2px;
+  }
+}
+.pdp-swatch__dot {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba($rz-ink, 0.15);
+}
+
+.pdp-sizes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+.pdp-size {
+  position: relative;
+  cursor: pointer;
+  > span:first-of-type {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.9rem;
+    border: 1px solid $rz-line;
+    background: $rz-white;
+    font-size: 0.9rem;
+    transition: border-color 0.15s ease;
+  }
+  &:hover > span:first-of-type {
+    border-color: $rz-ink;
+  }
+  &:has(input:checked) > span:first-of-type {
+    background: $rz-ink;
+    border-color: $rz-ink;
+    color: $rz-white;
+  }
+  &:has(input:focus-visible) > span:first-of-type {
+    outline: 2px solid $rz-champagne;
+    outline-offset: 2px;
+  }
+  &.is-out {
+    cursor: not-allowed;
+    > span:first-of-type {
+      color: $rz-muted;
+      background: transparent;
+      text-decoration: line-through;
+      border-style: dashed;
+    }
+  }
+}
+.pdp-stock {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: $rz-sale;
+}
+
+.pdp-qty {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $rz-line;
+  background: $rz-white;
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: $rz-ink;
+    &:disabled {
+      color: $rz-line;
+    }
+  }
+  output {
+    min-width: 2rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+  &--sm button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+.pdp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  .btn {
+    width: 100%;
+  }
+}
+.pdp-wish {
+  width: 3.1rem;
+  height: auto;
+  border: 1px solid $rz-line;
+  background: $rz-white;
+  &.is-saved svg {
+    fill: $rz-sale;
+    stroke: $rz-sale;
+  }
+}
+.pdp-added {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  background: $rz-white;
+  border-left: 2px solid $rz-champagne;
+  p {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.pdp-details {
+  max-width: 46rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid $rz-line;
+  details {
+    border-bottom: 1px solid $rz-line;
+    padding: 1.1rem 0;
+    > :not(summary) {
+      max-width: 40rem;
+    }
+    p,
+    ul {
+      margin: 0.85rem 0 0;
+      color: $rz-charcoal;
+    }
+    ul {
+      padding-left: 1.1rem;
+    }
+  }
+  summary {
+    font-family: $rz-font-display;
+    font-size: $rz-step-1;
+    color: $rz-ink;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: "+";
+      font-family: $rz-font-body;
+      font-weight: 300;
+    }
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+}
+.spec-list {
+  display: grid;
+  margin: 0.85rem 0 0;
+  > div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dotted $rz-line;
+  }
+  dt {
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+  }
+}
+
+// Native <dialog> used for the size guide.
+.rz-dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.5rem;
+  border: 0;
+  background: $rz-ivory;
+  color: $rz-charcoal;
+  &::backdrop {
+    background: rgba($rz-ink, 0.55);
+  }
+}
+.rz-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+// Wishlist page
+.wish-item {
+  position: relative;
+}
+.wish-item__remove {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 3;
+  display: inline-flex;
+  padding: 0.45rem;
+  border: 0;
+  background: rgba($rz-white, 0.9);
+  color: $rz-ink;
+}

@@ -1,0 +1,162 @@
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: $rz-charcoal;
+}
+
+.pcard__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: darken($rz-ivory, 4%);
+
+  img {
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+  }
+  .pcard__img--hover {
+    opacity: 0;
+  }
+}
+
+// The only ambient motion on cards: the second photograph on hover/focus.
+.pcard:hover .pcard__img--hover,
+.pcard__media:focus-visible .pcard__img--hover {
+  opacity: 1;
+}
+
+.pcard__flag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  background: $rz-white;
+  color: $rz-ink;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
+  letter-spacing: 0.02em;
+  &--sale {
+    background: $rz-sale;
+    color: $rz-white;
+  }
+}
+
+.pcard__body {
+  padding-top: 0.9rem;
+}
+
+.pcard__title {
+  font-family: $rz-font-body;
+  font-size: 0.98rem;
+  font-weight: 500;
+  margin: 0 0 0.15rem;
+  a {
+    color: $rz-ink;
+    // Whole card is clickable through the title link.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+}
+
+.pcard__subtitle {
+  font-size: $rz-step--1;
+  color: $rz-muted;
+  margin: 0;
+}
+
+.price {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: $rz-ink;
+}
+.price__was {
+  color: $rz-muted;
+  text-decoration: line-through;
+  font-size: 0.875rem;
+}
+.price__now--sale {
+  color: $rz-sale;
+}
+.price__off {
+  color: $rz-sale;
+  font-size: $rz-step--1;
+}
+
+.pcard__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.swatches {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba($rz-ink, 0.18);
+}
+
+.size-list {
+  display: flex;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: $rz-charcoal;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  .is-out {
+    color: lighten($rz-muted, 18%);
+    text-decoration: line-through;
+  }
+}
+
+// Horizontal rail on small screens, grid from md up.
+.product-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 72%;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  > * {
+    scroll-snap-align: start;
+  }
+  @include media-breakpoint-up(sm) {
+    grid-auto-columns: 45%;
+  }
+  @include media-breakpoint-up(lg) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1.5rem;
+    overflow: visible;
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 0.9rem;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.75rem 1.5rem;
+  }
+}

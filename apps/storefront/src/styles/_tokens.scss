@@ -1,0 +1,64 @@
+// RiderZone design tokens. Brand palette from the brief.
+$rz-ink: #111111;
+$rz-white: #ffffff;
+$rz-ivory: #f7f5f0;
+$rz-charcoal: #292929;
+$rz-champagne: #c5a46d;
+// Champagne is too light for text on ivory/white; this deeper tone passes WCAG AA.
+$rz-champagne-text: #8a6a35;
+$rz-muted: #6b6760;
+$rz-line: #e2ddd3;
+$rz-sale: #8c2f1f;
+
+// Type: Bodoni Moda (display) + Jost (text), loaded by next/font as CSS variables.
+$rz-font-display: var(--font-display), "Didot", "Bodoni 72", Georgia, serif;
+$rz-font-body: var(--font-body), "Futura", "Helvetica Neue", Arial, sans-serif;
+
+// Scale: perfect fourth (1.333) from a 16px base.
+$rz-step--1: 0.8125rem; // 13px
+$rz-step-0: 1rem; // 16px
+$rz-step-1: 1.333rem; // 21px
+$rz-step-2: 1.777rem; // 28px
+$rz-step-3: 2.369rem; // 38px
+$rz-step-4: 3.157rem; // 51px
+$rz-step-5: 4.209rem; // 67px
+
+// ---- Bootstrap overrides ----
+$primary: $rz-ink;
+$secondary: $rz-muted;
+$body-bg: $rz-ivory;
+$body-color: $rz-charcoal;
+$link-color: $rz-ink;
+$link-hover-color: $rz-champagne-text;
+$link-decoration: none;
+$border-color: $rz-line;
+$font-family-sans-serif: $rz-font-body;
+$headings-font-family: $rz-font-display;
+$headings-font-weight: 400;
+$headings-line-height: 1.1;
+$headings-color: $rz-ink;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-radius-pill: 50rem;
+$btn-font-weight: 500;
+$btn-padding-y: 0.85rem;
+$btn-padding-x: 1.75rem;
+$input-bg: $rz-white;
+$input-border-color: $rz-line;
+$input-focus-border-color: $rz-ink;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba($rz-champagne, 0.45);
+$focus-ring-color: rgba($rz-champagne, 0.6);
+$offcanvas-bg-color: $rz-ivory;
+$enable-shadows: false;
+$enable-negative-margins: true;
+$grid-gutter-width: 1.5rem;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1200px,
+  xxl: 1400px,
+);

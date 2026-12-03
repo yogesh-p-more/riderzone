@@ -1,0 +1,122 @@
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: $rz-font-display;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(#{$rz-step-3}, 5vw, #{$rz-step-5});
+}
+h2 {
+  font-size: clamp(#{$rz-step-2}, 3.4vw, #{$rz-step-4});
+}
+h3 {
+  font-size: $rz-step-1;
+}
+
+p {
+  max-width: 68ch;
+}
+
+.lede {
+  font-size: $rz-step-1;
+  line-height: 1.5;
+  color: $rz-charcoal;
+}
+
+.text-muted-rz {
+  color: $rz-muted;
+}
+
+.small-print {
+  font-size: $rz-step--1;
+  color: $rz-muted;
+}
+
+:focus-visible {
+  outline: 2px solid $rz-champagne;
+  outline-offset: 3px;
+}
+
+.visually-hidden-focusable:focus {
+  position: fixed !important;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: $rz-ink;
+  color: $rz-white;
+}
+
+// Buttons: sharp, quiet, unmistakable.
+.btn {
+  letter-spacing: 0.02em;
+}
+.btn-primary {
+  --bs-btn-bg: #{$rz-ink};
+  --bs-btn-border-color: #{$rz-ink};
+  --bs-btn-hover-bg: #{$rz-charcoal};
+  --bs-btn-hover-border-color: #{$rz-charcoal};
+  --bs-btn-active-bg: #{$rz-ink};
+  --bs-btn-color: #{$rz-white};
+}
+.btn-outline-dark {
+  --bs-btn-color: #{$rz-ink};
+  --bs-btn-border-color: #{$rz-ink};
+  --bs-btn-hover-bg: #{$rz-ink};
+  --bs-btn-hover-color: #{$rz-white};
+}
+.btn-light-rz {
+  background: $rz-white;
+  color: $rz-ink;
+  border: 1px solid $rz-white;
+  &:hover {
+    background: transparent;
+    color: $rz-white;
+  }
+}
+
+// Underlined text link used for secondary actions.
+.link-rule {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  color: $rz-ink;
+  font-weight: 500;
+  &:hover {
+    color: $rz-champagne-text;
+  }
+}
+
+.rule-gold {
+  width: 3rem;
+  height: 1px;
+  background: $rz-champagne;
+  border: 0;
+  opacity: 1;
+  margin: 1.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,160 @@
+/*
+ * Della brand theme for Medusa Admin.
+ *
+ * Medusa Admin has no theming API, but every colour in it comes from the CSS
+ * variables below (defined by @medusajs/ui-preset). Overriding them recolours
+ * the whole dashboard without touching Medusa's code, so upgrades stay safe.
+ * Values are Della's own design tokens (della.in, 0_della-ui.css).
+ *
+ * Injected by ./index.ts. The logo is inlined as __DELLA_LOGO__.
+ */
+
+:root,
+.light,
+[data-mode="light"] {
+  --della-ink: #171717;
+  --della-muted: #5c5c5c;
+  --della-line: #e7e5e0;
+  --della-line-strong: #cfcac0;
+  --della-bg: #faf9f6;
+  --della-surface: #ffffff;
+  --della-gold: #bda371;
+  --della-gold-btn: #8a6d3b;
+  --della-gold-btn-hover: #7a5f2e;
+  --della-gold-btn-active: #6b5228;
+  --della-gold-ink: #7a5f2e;
+  --della-gold-soft: #f6f1e7;
+
+  /* Surfaces */
+  --bg-base: var(--della-surface);
+  --bg-base-hover: #f4f2ed;
+  --bg-base-pressed: #e9e7e2;
+  --bg-subtle: var(--della-bg);
+  --bg-subtle-hover: #f4f2ed;
+  --bg-subtle-pressed: #e9e7e2;
+  --bg-component: var(--della-bg);
+  --bg-component-hover: #f4f2ed;
+  --bg-component-pressed: #e9e7e2;
+  --bg-field: var(--della-surface);
+  --bg-field-hover: var(--della-bg);
+  --bg-field-component: var(--della-surface);
+  --bg-field-component-hover: var(--della-bg);
+  --bg-highlight: var(--della-gold-soft);
+  --bg-highlight-hover: #efe5d2;
+  --bg-interactive: var(--della-gold-btn);
+  --bg-disabled: #e9e7e2;
+
+  /* Text */
+  --fg-base: var(--della-ink);
+  --fg-subtle: var(--della-muted);
+  --fg-muted: #7a766f;
+  --fg-interactive: var(--della-gold-ink);
+  --fg-interactive-hover: var(--della-gold-btn-active);
+
+  /* Lines */
+  --border-base: var(--della-line);
+  --border-strong: var(--della-line-strong);
+  --border-interactive: var(--della-gold);
+
+  /* Primary buttons: Della gold */
+  --button-inverted: var(--della-gold-btn);
+  --button-inverted-hover: var(--della-gold-btn-hover);
+  --button-inverted-pressed: var(--della-gold-btn-active);
+  --fg-on-inverted: #ffffff;
+  --buttons-inverted: 0 0 0 1px var(--della-gold-btn);
+  --buttons-inverted-focus: 0 0 0 1px var(--della-gold-btn), 0 0 0 4px rgba(189, 163, 113, 0.55);
+
+  /* Focus rings: gold instead of blue */
+  --borders-focus: 0 0 0 1px #ffffff, 0 0 0 3px rgba(189, 163, 113, 0.65);
+  --borders-interactive-with-focus: 0 0 0 1px var(--della-gold), 0 0 0 3px rgba(189, 163, 113, 0.45);
+  --borders-interactive-with-active: 0 0 0 1px var(--della-gold), 0 0 0 3px rgba(189, 163, 113, 0.3);
+  --borders-interactive-with-shadow: 0 1px 2px rgba(23, 23, 23, 0.06), 0 0 0 1px var(--della-gold);
+}
+
+.dark,
+[data-mode="dark"] {
+  --bg-base: #1c1b19;
+  --bg-base-hover: #26241f;
+  --bg-base-pressed: #2e2b25;
+  --bg-subtle: #141412;
+  --bg-subtle-hover: #1f1e1b;
+  --bg-component: #22211d;
+  --bg-component-hover: #2b2924;
+  --bg-field: #22211d;
+  --bg-field-hover: #2b2924;
+  --bg-highlight: #2e2717;
+  --bg-interactive: #bda371;
+  --fg-base: #f4f2ed;
+  --fg-subtle: #b5b1a8;
+  --fg-interactive: #d2bd92;
+  --fg-interactive-hover: #e3d2ae;
+  --border-interactive: #bda371;
+  --button-inverted: #bda371;
+  --button-inverted-hover: #cbb488;
+  --button-inverted-pressed: #a88e5c;
+  --fg-on-inverted: #171717;
+  --buttons-inverted: 0 0 0 1px #bda371;
+  --borders-focus: 0 0 0 1px #141412, 0 0 0 3px rgba(189, 163, 113, 0.65);
+}
+
+/* ---- Type: Figtree for text, Playfair Display for page titles ---- */
+html,
+body,
+body *:not(code):not(pre):not(kbd):not(.font-mono):not([class*="font-mono"]) {
+  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body h1,
+body h2 {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---- Sharp corners (Della brand rule). Round things (avatars, switches,
+   radio dots, status dots) keep rounded-full. ---- */
+button,
+input,
+select,
+textarea,
+[role="dialog"],
+[role="menu"],
+[role="listbox"],
+[data-radix-popper-content-wrapper] > *,
+[class*="rounded-"]:not([class*="rounded-full"]) {
+  border-radius: 0 !important;
+}
+button::after,
+[class*="rounded-"]:not([class*="rounded-full"])::after {
+  border-radius: 0 !important;
+}
+/* Medusa adds a glossy gradient on primary buttons; Della buttons are flat. */
+.after\:button-inverted-gradient::after {
+  background: none !important;
+}
+
+/* ---- Login, reset-password and invite pages ---- */
+.min-h-dvh.bg-ui-bg-subtle {
+  background:
+    linear-gradient(180deg, rgba(23, 23, 23, 0) 0%, rgba(23, 23, 23, 0) 100%),
+    var(--della-bg);
+  border-top: 3px solid var(--della-gold);
+}
+/* Replace the Medusa badge with the Della logo. */
+.min-h-dvh [class*="h-[50px]"][class*="w-[50px]"] {
+  width: 220px !important;
+  height: 56px !important;
+  margin-bottom: 1.75rem !important;
+  background: url("__DELLA_LOGO__") center / contain no-repeat !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.min-h-dvh [class*="h-[50px]"][class*="w-[50px]"] > *,
+.min-h-dvh [class*="h-[50px]"][class*="w-[50px]"]::after {
+  display: none !important;
+}
+.min-h-dvh h1,
+.min-h-dvh h2 {
+  font-size: 1.6rem !important;
+  line-height: 1.25 !important;
+  margin-bottom: 0.35rem;
+}
