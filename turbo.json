@@ -3,7 +3,28 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**"]
+      "outputs": ["dist/**", ".next/**"],
+      "env": ["MEDUSA_BACKEND_URL", "NEXT_PUBLIC_*", "NODE_ENV"],
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "DATABASE_SSL_INSECURE",
+        "REDIS_URL",
+        "STORE_CORS",
+        "ADMIN_CORS",
+        "AUTH_CORS",
+        "JWT_SECRET",
+        "COOKIE_SECRET",
+        "AUTH_MFA_ENCRYPTION_KEY",
+        "STOREFRONT_URL",
+        "UPI_PAYEE_VPA",
+        "UPI_PAYEE_NAME",
+        "OWNER_NOTIFICATION_EMAIL",
+        "RAZORPAY_KEY_ID",
+        "RAZORPAY_KEY_SECRET",
+        "RAZORPAY_WEBHOOK_SECRET",
+        "RESEND_API_KEY",
+        "EMAIL_FROM"
+      ]
     },
     "dev": {
       "cache": false,
